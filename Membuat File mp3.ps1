@@ -1,35 +1,43 @@
-New-Item -Path 'Justin Bieber - One Time.mp3' -ItemType File
-New-Item -Path 'Justin Bieber - Let Me Love You.mp3' -ItemType File
-New-Item -Path 'Justin Bieber - Peaches.mp3' -ItemType File
-New-Item -Path 'Justin Bieber - Up.mp3' -ItemType File
-New-Item -Path 'Justin Bieber - Boyfriend.mp3' -ItemType File
-New-Item -Path 'Alan Walker - Alone.mp3' -ItemType File
-New-Item -Path 'Alan Walker - Darkside.mp3' -ItemType File
-New-Item -Path 'Alan Walker - Lily.mp3' -ItemType File
-New-Item -Path 'Alan Walker - Ignite.mp3' -ItemType File
-New-Item -Path 'Alan Walker - Time.mp3' -ItemType File
-New-Item -Path 'Rose - APT.mp3' -ItemType File
-New-Item -Path 'Rose - 3am.mp3' -ItemType File
-New-Item -Path 'Rose - On My Mind.mp3' -ItemType File
-New-Item -Path 'Rose - Number One Girl.mp3' -ItemType File
-New-Item -Path 'Rose - On The Ground.mp3' -ItemType File
+$artists = @(
+    "Justin Bieber"
+    "Alan Walker"
+    "Rose"
+    )
 
-mkdir Rose
-mkdir "Alan Walker"
-mkdir "Justin Bieber"
+$songs = @(@(),@(),@())
 
-Move-Item -Path 'Justin Bieber - One Time.mp3' -Destination ".\Justin Bieber\"
-Move-Item -Path 'Justin Bieber - Let Me Love You.mp3' -Destination ".\Justin Bieber\"
-Move-Item -Path 'Justin Bieber - Peaches.mp3' -Destination ".\Justin Bieber\"
-Move-Item -Path 'Justin Bieber - Up.mp3' -Destination ".\Justin Bieber\"
-Move-Item -Path 'Justin Bieber - Boyfriend.mp3' -Destination ".\Justin Bieber\"
-Move-Item -Path 'Alan Walker - Alone.mp3' -Destination ".\Alan Walker\"
-Move-Item -Path 'Alan Walker - Darkside.mp3' -Destination ".\Alan Walker\"
-Move-Item -Path 'Alan Walker - Lily.mp3' -Destination ".\Alan Walker\"
-Move-Item -Path 'Alan Walker - Ignite.mp3' -Destination ".\Alan Walker\"
-Move-Item -Path 'Alan Walker - Time.mp3' -Destination ".\Alan Walker\"
-Move-Item -Path 'Rose - APT.mp3' -Destination ".\Rose\"
-Move-Item -Path 'Rose - 3am.mp3' -Destination ".\Rose\"
-Move-Item -Path 'Rose - On My Mind.mp3' -Destination ".\Rose\"
-Move-Item -Path 'Rose - Number One Girl.mp3' -Destination ".\Rose\"
-Move-Item -Path 'Rose - On The Ground.mp3' -Destination ".\Rose\"
+$songs[0] = @(
+    " - One Time"
+    " - Let Me Love You"
+    " - Peaches"
+    " - Justin Bieber - Up"
+    " - Boyfriend"
+    )
+
+$songs[1] = @(
+    " - Alone"
+    " - Darkside"
+    " - Lily"
+    " - Ignite"
+    " - Time"
+    )
+$songs[2] = @(
+    " - APT"
+    " - 3am"
+    " - On My Mind"
+    " - Number One Girl"
+    " - On The Ground"
+    )
+
+$currentArray = 0
+foreach($eachSong in $songs){
+    $folder = $artists[$currentArray]
+    ni -Force -type directory $artists
+    foreach($song in $eachSong){
+        $tambah = $folder + $song +".mp3"
+        ni -Force -type File $tambah
+        mv -Force $tambah -Destination $folder 
+        
+    }
+    $currentArray++
+}

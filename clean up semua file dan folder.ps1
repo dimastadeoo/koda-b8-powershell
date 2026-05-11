@@ -1,21 +1,47 @@
+$artists = @(
+    "Justin Bieber"
+    "Alan Walker"
+    "Rose"
+    )
+
+$songs = @(@(),@(),@())
+
+$songs[0] = @(
+    " - One Time"
+    " - Let Me Love You"
+    " - Peaches"
+    " - Justin Bieber - Up"
+    " - Boyfriend"
+    )
+
+$songs[1] = @(
+    " - Alone"
+    " - Darkside"
+    " - Lily"
+    " - Ignite"
+    " - Time"
+    )
+$songs[2] = @(
+    " - APT"
+    " - 3am"
+    " - On My Mind"
+    " - Number One Girl"
+    " - On The Ground"
+    )
 
 
-rm 'Justin Bieber\Justin Bieber - One Time.mp3'
-rm 'Justin Bieber\Justin Bieber - Let Me Love You.mp3'
-rm 'Justin Bieber\Justin Bieber - Peaches.mp3'
-rm 'Justin Bieber\Justin Bieber - Up.mp3'
-rm 'Justin Bieber\Justin Bieber - Boyfriend.mp3'
-rm 'Alan Walker\Alan Walker - Alone.mp3'
-rm 'Alan Walker\Alan Walker - Darkside.mp3'
-rm 'Alan Walker\Alan Walker - Lily.mp3'
-rm 'Alan Walker\Alan Walker - Ignite.mp3'
-rm 'Alan Walker\Alan Walker - Time.mp3'
-rm 'Rose\Rose - APT.mp3'
-rm 'Rose\Rose - 3am.mp3'
-rm 'Rose\Rose - On My Mind.mp3'
-rm 'Rose\Rose - Number One Girl.mp3'
-rm 'Rose\Rose - On The Ground.mp3'
+$currentArray = 0
+foreach($eachSong in $songs){
+    $folder = $artists[$currentArray]
+    foreach($song in $eachSong){
+        $tambah = $folder + $song +".mp3"
+        rm $folder\$tambah
+        
+    }
 
-rm Rose
-rm "Alan Walker"
-rm "Justin Bieber"
+    $currentArray++
+}
+foreach($artist in $artists){
+    rm $artist
+}
+
